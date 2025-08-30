@@ -1,0 +1,79 @@
+﻿@model YouTubeClone.Models.CombinedProfileEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container mt-4">
+    <h2>Edit Profile</h2>
+
+    <div class="row">
+        <!-- Left column: Profile info edit -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <img src="@Url.Content("~/images/" + (Model.User.ProfilePictureUrl ?? "default.png"))"
+                         class="rounded-circle mb-3"
+                         style="width:150px;height:150px;object-fit:cover;" />
+
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="User.Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="User.Name" class="form-label">Name</label>
+                            <input asp-for="User.Name" class="form-control" />
+                            <span asp-validation-for="User.Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Profile Picture</label>
+                            <input asp-for="User.ProfilePicture" type="file" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column: User videos -->
+        <div class="col-md-8">
+            <h4>Your Videos</h4>
+            @if (Model.MyVideos.Any())
+            {
+                <div class="row">
+                    @foreach (var video in Model.MyVideos)
+                    {
+                        <div class="col-md-6 mb-3">
+                            <div class="card shadow-sm">
+                                <a asp-controller="Viewing" asp-action="Index" asp-route-videoId="@video.Id">
+                                    <img src="@Url.Content("~/thumbnails/" + video.ThumbnailUrl)"
+                                         class="card-img-top"
+                                         style="height:150px;object-fit:cover;" />
+                                </a>
+                                <div class="card-body">
+                                    <h6 class="card-title text-truncate">@video.Title</h6>
+                                    <p class="small text-muted mb-2">@video.Views.Count() views</p>
+
+                                    <form asp-controller="Video" asp-action="Delete" asp-route-id="@video.Id" method="post">
+                                        <button type="submit" class="btn btn-sm btn-danger w-100">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">You haven’t uploaded any videos yet.</p>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

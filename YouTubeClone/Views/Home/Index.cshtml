@@ -1,0 +1,39 @@
+﻿@model YouTubeClone.Models.CombinedHomeViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="row">
+    @foreach (var video in Model.videos)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm">
+                <a asp-controller="Viewing" asp-action="Index" asp-route-videoId="@video.Id">
+                    <img src="@Url.Content("~/thumbnails/" + video.ThumbnailUrl)" 
+                        class="card-img-top" style="height:180px; object-fit:cover;" />
+                </a>
+                <div class="card-body">
+                    <h6 class="card-title text-truncate">@video.Title</h6>
+                    <div class="d-flex align-items-center mb-2">
+                        <a asp-controller="Profile" asp-action="Index" asp-route-userId="@video.UserId">
+                            <img src="@Url.Content("~/images/" + video.User?.ProfilePictureUrl)"
+                                 class="rounded-circle me-2" width="40" height="40"
+                                 style="object-fit:cover;" />
+                        </a>
+                        <div>
+                            <a asp-controller="Profile" asp-action="Index" asp-route-userId="@video.UserId"
+                               class="text-dark fw-bold text-decoration-none">
+                                @video.User?.Name
+                            </a>
+                            <div class="text-muted">@("@" + video.User?.UserName)</div>
+                        </div>
+                    </div>
+                    <small class="text-muted">
+                        @video.Views.Count() views • @video.CreatedAt.ToShortDateString()
+                    </small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
